@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome to Google</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================
+   BODY
+========================= */
+body {
+    font-family: Arial, sans-serif;
+    background: black;
+    color: white;
+    overflow: hidden;
+
+    /* bisa kamu ubah */
+    margin: 0;
+    padding: 0;
+}
+
+/* =========================
+   VIDEO BACKGROUND
+========================= */
+video {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    min-width: 100%;
+    min-height: 100%;
+
+    object-fit: cover;
+    z-index: -2;
+}
+
+/* mode landscape full */
+@media (orientation: landscape) {
+    video {
+        width: 100%;
+        height: 100%;
+        object-fit: fill;
+    }
+}
+
+/* =========================
+   OVERLAY GELAP
+========================= */
+.overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.42);
+
+    z-index: -1;
+}
+
+/* =========================
+   CONTAINER UTAMA
+========================= */
+.container {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    text-align: center;
+
+    /* atur posisi global */
+    margin-top: 0px;
+    padding-top: 0px;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* =========================
+   ANIMASI MASUK
+========================= */
+.fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s ease forwards;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   JUDUL
+========================= */
+.title {
+    font-size: 50px;
+    font-weight: bold;
+
+    margin-top: 0px;
+    margin-bottom: 10px;
+
+    padding-top: 0px;
+    padding-bottom: 0px;
+
+    text-shadow: 0 0 15px rgba(255,255,255,0.2);
+
+    animation-delay: 0.2s;
+}
+
+/* =========================
+   SUBTITLE
+========================= */
+.subtitle {
+    font-size: 20px;
+    color: #dddddd;
+
+    margin-top: 0px;
+    margin-bottom: 30px;
+
+    padding-top: 0px;
+    padding-bottom: 0px;
+
+    animation-delay: 0.5s;
+}
+
+/* =========================
+   SEARCH BOX WRAPPER
+========================= */
+.search-box {
+    left: 100px;
+    width: 100%;
+    max-width: 750px;
+
+    margin-top: -5px;
+    margin-bottom: 20px;
+
+    padding-top: 10px;
+    padding-bottom: 10px;
+
+    animation-delay: 0.8s;
+}
+
+/* =========================
+   INPUT SEARCH
+========================= */
+input {
+    width: 100%;
+
+    padding-top: 20px;
+    padding-bottom: 20px;
+    padding-left: 20px;
+    padding-right: 20px;
+
+    margin-top: 0px;
+    margin-bottom: 0px;
+
+    border: none;
+    border-radius: 18px;
+    outline: none;
+
+    font-size: 17px;
+
+    background: rgba(255,255,255,0.15);
+    color: white;
+
+    backdrop-filter: blur(10px);
+}
+
+input::placeholder {
+    color: #cccccc;
+}
+
+/* =========================
+   NEWS SECTION
+========================= */
+.news-section {
+    width: 95%;
+    max-width: 950px;
+
+    display: flex;
+    gap: 14px;
+
+    overflow-x: auto;
+
+    margin-top: 30px;
+    margin-bottom: 0px;
+
+    padding-top: 0px;
+    padding-bottom: 10px;
+
+    animation-delay: 1s;
+}
+
+.news-section::-webkit-scrollbar {
+    display: none;
+}
+
+/* =========================
+   CARD BERITA
+========================= */
+.news-card {
+    min-width: 220px;
+
+    background: rgba(255,255,255,0.10);
+    border-radius: 10px;
+    overflow: hidden;
+
+    backdrop-filter: blur(10px);
+
+    text-align: left;
+    flex-shrink: 0;
+
+    margin-top: 0px;
+    margin-bottom: 0px;
+}
+
+/* =========================
+   IMAGE BERITA
+========================= */
+.news-card img {
+    width: 100%;
+    height: 110px;
+
+    object-fit: cover;
+    display: block;
+}
+
+/* =========================
+   CONTENT BERITA
+========================= */
+.news-content {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+/* =========================
+   TITLE BERITA
+========================= */
+.news-title {
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 1.5;
+
+    margin-top: 0px;
+    margin-bottom: 6px;
+}
+
+/* =========================
+   DESC BERITA
+========================= */
+.news-desc {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #dddddd;
+
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+</style>
+</head>
+<body>
+
+<!-- VIDEO BACKGROUND -->
+<video autoplay muted loop playsinline>
+    <source src="https://raw.githubusercontent.com/omYakult87/livehomepage/main/anime-girl-with-ruby-eyes-moewalls-com.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+    <!-- JUDUL -->
+    <h1 class="title fade-up">
+        Welcome to Google
+    </h1>
+
+    <!-- SUBTITLE -->
+    <p class="subtitle fade-up">
+        Kamu mau cari apa hari ini?
+    </p>
+
+    <!-- SEARCH -->
+    <form action="https://www.google.com/search" method="GET">
+        <div class="search-box fade-up">
+            <input
+                type="text"
+                id="searchInput"
+                name="q"
+                placeholder="Cari sesuatu..."
+                autocomplete="off"
+            >
+        </div>
+    </form>
+   <!-- NEWS -->
+    <div class="news-section fade-up">
+
+        <div class="news-card">
+            <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c">
+            <div class="news-content">
+                <div class="news-title">
+                    Media digital semakin cepat menyebarkan berita global
+                </div>
+                <div class="news-desc">
+                    Platform berita online kini jadi sumber utama informasi harian.
+                </div>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e">
+            <div class="news-content">
+                <div class="news-title">
+                    koran semakin punah oleh berita digital
+                </div>
+                <div class="news-desc">
+                    banyak yang memilih melihat info berita digital dari pada harus baca koran
+                </div>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475">
+            <div class="news-content">
+                <div class="news-title">
+                    Dunia teknologi chip semakin penting untuk masa depan AI
+                </div>
+                <div class="news-desc">
+                    Perangkat pintar kini bergantung pada performa prosesor terbaru.
+                </div>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3">
+            <div class="news-content">
+                <div class="news-title">
+                    Aktivitas kerja digital meningkat lewat laptop dan internet
+                </div>
+                <div class="news-desc">
+                    Banyak profesi kini sepenuhnya berjalan secara online.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+const textList = [
+    "tecnologi AI....",
+    "cara deploy vercel...",
+    "anime baru 2026....",
+    "gen-Z kerja pakai otak...",
+    "psikologis anak ter....",
+    "onimai tak ada s2....",
+    "igrs ngawur dalam me....."
+];
+
+let i = 0;
+const input = document.getElementById("searchInput");
+
+function changePlaceholder() {
+    input.placeholder = textList[i];
+    i = (i + 1) % textList.length;
+}
+
+changePlaceholder();
+setInterval(changePlaceholder, 2500);
+</script>
+
+</body>
+</html>
